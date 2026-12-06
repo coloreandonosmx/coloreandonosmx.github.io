@@ -158,6 +158,18 @@ nav .lk{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-imag
 @media(max-width:900px){.ht-body{grid-template-columns:minmax(0,1fr)}.fold{height:320px}.ht-txt{padding:18px 20px 20px}}
 @media(max-width:700px){.fold{height:270px}.ctl{position:sticky;bottom:10px}.ctl button{flex:1}.ht-top{padding:14px 16px}.chips button{padding:8px 14px}.inv div{font-size:13px}.hero .lead{font-size:16.5px}nav .wrap{height:52px}html{scroll-padding-top:64px}.tg{padding:6px 9px;font-size:13px}}
 @media(hover:none){.idx a:hover{border-color:var(--line)}}
+
+/* CELULAR ACOSTADO: pantalla baja, el dibujo y el texto lado a lado y todo cabe sin hacer scroll */
+@media(orientation:landscape) and (max-height:520px){
+nav{position:relative}html{scroll-padding-top:8px}
+.ht-body{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.fold{height:min(300px,calc(100svh - 40px))}
+.ht-txt{padding:12px 16px;gap:6px}.ht-txt h4{font-size:18px}.ht-txt p{font-size:15px;line-height:1.45}
+.ctl{position:static}.ctl button{min-height:40px}
+.step{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h f" "p f";padding:16px 18px}.step .bd{padding-left:46px}.fig{height:min(200px,calc(100svh - 70px))}
+.idx{grid-template-columns:repeat(3,minmax(0,1fr))}.idx a{display:block;padding:12px}.idx .pic{height:110px}
+.band{padding-top:24px;padding-bottom:24px}
+}
 </style>
 </head>
 <body>
