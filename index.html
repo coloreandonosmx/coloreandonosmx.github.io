@@ -148,6 +148,16 @@ footer{border-top:0;position:relative}
 footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:16px;background:var(--garland) 0 0/32px 16px repeat-x;image-rendering:pixelated}
 @media(prefers-reduced-motion:no-preference){.hero h1::after{animation:tw 3s ease-in-out infinite}}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* CELULAR E IPAD */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fold{touch-action:pan-y}
+nav .lk{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+@media(max-width:1024px){.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}}
+@media(max-width:900px){.ht-body{grid-template-columns:minmax(0,1fr)}.fold{height:320px}.ht-txt{padding:18px 20px 20px}}
+@media(max-width:700px){.fold{height:270px}.ctl{position:sticky;bottom:10px}.ctl button{flex:1}.ht-top{padding:14px 16px}.chips button{padding:8px 14px}.inv div{font-size:13px}.hero .lead{font-size:16.5px}nav .wrap{height:52px}html{scroll-padding-top:64px}.tg{padding:6px 9px;font-size:13px}}
+@media(hover:none){.idx a:hover{border-color:var(--line)}}
 </style>
 </head>
 <body>
@@ -583,6 +593,17 @@ const howto = (host, list) => {
   host.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));
   q('[data-a=prev]').addEventListener('click', () => show(n - 1));
   q('[data-a=next]').addEventListener('click', () => show(n === cur.st.length - 1 ? 0 : n + 1));
+  // celular / iPad: si cambia el ancho (girar la pantalla) se vuelve a dibujar a la medida, en el mismo paso
+  let lastW = 0;
+  new ResizeObserver(() => {
+    const W = stage.clientWidth; if (!cur || cur.svg || !W || Math.abs(W - lastW) < 8) return; lastW = W;
+    apply = buildFold(stage, cur.sp); stage.querySelectorAll('*').forEach(e => e.style.transition = 'none');
+    apply(cur.st[n]); requestAnimationFrame(() => requestAnimationFrame(() => stage.querySelectorAll('*').forEach(e => e.style.transition = '')));
+  }).observe(stage);
+  // deslizar con el dedo sobre el dibujo: izquierda = siguiente, derecha = anterior
+  let x0 = null;
+  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(dx < 0 ? (n === cur.st.length - 1 ? 0 : n + 1) : n - 1); }, { passive: true });
   pick(0);
 };
 howto(document.querySelector('[data-ht="per"]'), htSpecs.per());
