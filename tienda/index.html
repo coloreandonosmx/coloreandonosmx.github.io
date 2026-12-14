@@ -230,7 +230,9 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 .claqueta img.a{left:0;transform:rotate(-4deg)}.claqueta img.b{right:0;transform:rotate(4deg)}
 /* ---------- clientes ---------- */
 #clientes{background:var(--paper);border-block:1.5px dashed var(--line)}
-.opis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+.opis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px;align-items:start}
+.opis-pie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:26px;align-items:center}
+.opis .opi:nth-child(2){transform:rotate(.7deg)}.opis .opi:nth-child(3){transform:rotate(-.4deg)}
 .opi{margin:0;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:16px;box-shadow:6px 6px 0 var(--panel)}
 .opi.foto{display:grid;gap:14px;transform:rotate(-.6deg)}
 .opi.foto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
@@ -238,12 +240,13 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 .opi blockquote::before{content:"“";display:block;font:700 54px/.6 Fredoka,sans-serif;color:var(--red);margin:10px 0 2px}
 .opi figcaption{margin-top:10px;color:var(--mut);font-size:15px}
 .opi figcaption b{color:var(--ink)}
+.opi .cuenta{margin:10px 0 0;font:600 17px/1.4 Fredoka,sans-serif;color:var(--ink)}
 .estrellas{color:var(--gold);letter-spacing:2px;font-size:17px}
 .opis .col{display:grid;gap:22px}
 .opis .col .opi:nth-child(1){transform:rotate(.7deg)}.opis .col .opi:nth-child(2){transform:rotate(-.5deg)}
 .compartir{margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15.5px}
 .compartir b{font-family:Fredoka,sans-serif}
-@media(max-width:900px){.especial{grid-template-columns:minmax(0,1fr)}.claqueta{max-width:240px;order:-1}.opis{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.opi.foto,.opis .col .opi:nth-child(n){transform:none}}
+@media(max-width:900px){.especial{grid-template-columns:minmax(0,1fr)}.claqueta{max-width:240px;order:-1}.opis,.opis-pie{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}.opis .opi:nth-child(n),.opi.foto{transform:none}}
 @media(max-width:900px){.pasos,.packs{grid-template-columns:minmax(0,1fr)}.packs{max-width:520px;margin-inline:auto}.pasos{max-width:520px;margin-inline:auto;gap:30px}#nosotros .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal figure:nth-child(1){grid-column:1/-1;grid-row:auto}.gal figure:nth-child(1) img{height:auto;aspect-ratio:4/3}}
 @media(max-width:520px){.hacemos{grid-template-columns:minmax(0,1fr)}.cierre .deco{display:none}.hero .ctas .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc,.speech,.sparkle{opacity:1}.sparkle{display:none}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -373,12 +376,13 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <h2>Lo que nos comparten <span class="hand">en sus historias</span></h2>
 <p class="lead">Esto lo publicaron nuestros clientes en Instagram cuando recibieron su pedido.</p>
 <div class="opis">
-<figure class="opi foto rv"><img src="img/cliente-yisel.webp" alt="Yisel y Francisco en una foto con forma de corazón y, enfrente, sus dos figuras de papel armadas" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>¡Me encantó el resultado! ¡Gracias!</blockquote><figcaption><b>Francisco</b> · sus figuras de papel con Yisel</figcaption></div></figure>
-<div class="col">
-<figure class="opi rv"><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>Se los súper recomiendo 10/10.</blockquote><figcaption><b>Cliente</b> · libro para colorear de pareja</figcaption></figure>
+<figure class="opi foto rv"><img decoding="async" src="img/cliente-yisel.webp" alt="Yisel y Francisco en una foto con forma de corazón y, enfrente, sus dos figuras de papel armadas" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>¡Me encantó el resultado! ¡Gracias!</blockquote><figcaption><b>Francisco</b> · sus figuras de papel con Yisel</figcaption></div></figure>
+<figure class="opi foto rv"><img decoding="async" src="img/cliente-andres.webp" alt="Libro para colorear de pareja con la portada ilustrada de Andrés y su pareja, sostenido al aire libre" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>Se los súper recomiendo 10/10.</blockquote><figcaption><b>Andrés</b> · su libro para colorear de pareja</figcaption></div></figure>
+<figure class="opi foto rv"><img decoding="async" src="img/cliente-nestor.webp" alt="Néstor y su pareja en una selfie junto a sus dos figuras de papel armadas, sobre su libro para colorear" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><p class="cuenta">Compartió en su historia sus figuras ya armadas, junto a su libro para colorear de pareja.</p><figcaption><b>Néstor</b> · figuras de papel y libro de pareja</figcaption></div></figure>
+</div>
+<div class="opis-pie">
 <figure class="opi rv"><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>Coloreando nuestros momentos juntos.</blockquote><figcaption><b>Francisco</b> · libro para colorear de pareja</figcaption></figure>
 <p class="compartir rv"><span aria-hidden="true">📸</span><span>¿Ya tienes el tuyo? Etiquétanos en tu historia, <b>@coloreandonosmx</b>, y te compartimos.</span></p>
-</div>
 </div>
 </div></section>
 
