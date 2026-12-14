@@ -39,14 +39,14 @@ section{padding:clamp(56px,8vw,96px) 0}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* barra */
-header.top{position:sticky;top:0;z-index:20;background:#123a28f2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header.top{position:sticky;top:0;z-index:20;background:#123a28;box-shadow:0 1px 0 #0003}
 .top .wrap{display:flex;align-items:center;gap:14px;height:62px}
 .top img{height:34px;width:auto}
 .top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .top nav a{flex:none;color:#f4efe3;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:8px 11px;border-radius:8px}
 .top nav a:hover{background:#ffffff18}
 .top .btn{min-height:40px;padding:0 14px;font-size:15px;box-shadow:0 3px 0 var(--red-d);flex:none}
-@media(max-width:820px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media(max-width:980px){.top nav{display:none}.top .btn{margin-left:auto}}
 
 /* portada */
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 70% 0%,#2a7a52 0%,var(--green-d) 45%,var(--night) 100%);color:#fbf5e9;padding:clamp(34px,6vw,70px) 0 0}
@@ -58,9 +58,9 @@ header.top{position:sticky;top:0;z-index:20;background:#123a28f2;backdrop-filter
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .badges span{font:600 14px Fredoka,sans-serif;background:#ffffff14;border:1px solid #ffffff33;border-radius:99px;padding:5px 12px}
 .snow{position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 80px,#ffffffcc,transparent),radial-gradient(3px 3px at 220px 150px,#fff,transparent),radial-gradient(2px 2px at 300px 40px,#ffffffaa,transparent),radial-gradient(2.5px 2.5px at 80px 190px,#fff,transparent),radial-gradient(1.5px 1.5px at 260px 230px,#ffffffcc,transparent);background-size:320px 260px;animation:fall 14s linear infinite;opacity:.8}
-.snow.b{background-size:420px 340px;animation-duration:22s;opacity:.5;filter:blur(.6px)}
-@keyframes fall{to{background-position:60px 260px,30px 260px,-40px 260px,20px 260px,-20px 260px,50px 260px}}
-.snow.b{animation-name:fall2}@keyframes fall2{to{background-position:-60px 340px,30px 340px,40px 340px,-20px 340px,20px 340px,-50px 340px}}
+.snow.b{background-size:420px 340px;animation-duration:22s;opacity:.5}
+@keyframes fall{to{transform:translate3d(0,260px,0)}}
+.snow.b{animation-name:fall2;top:-340px}@keyframes fall2{to{transform:translate3d(0,340px,0)}}
 
 /* escena animada */
 .stage{position:relative;aspect-ratio:1.18;width:100%;max-width:640px;justify-self:center;margin-bottom:-2px}
@@ -178,6 +178,72 @@ footer .compre{background:#ffffff14;border:1px dashed #ffffff55;border-radius:10
 .js .pasos li.rv.in:nth-child(2),.js .packs .rv.in:nth-child(2){transition-delay:.12s}
 .js .pasos li.rv.in:nth-child(3),.js .packs .rv.in:nth-child(3){transition-delay:.24s}
 
+/* ---------- fluidez ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.snow{top:-260px;will-change:transform;backface-visibility:hidden}
+.hero{overflow:hidden;contain:paint}
+.pc.bob img,.sparkle,.cinta div{will-change:transform}
+.hero.off *,.hero.off *::before,.hero.off *::after,.cinta.off div{animation-play-state:paused!important}
+.js .rv{will-change:opacity,transform}.js .rv.in{will-change:auto}
+/* ---------- antes y despues ---------- */
+#antes{background:var(--paper);border-block:1.5px dashed var(--line)}
+.ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px;text-align:left}
+.ad{margin:0;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:10px 10px 6px;box-shadow:6px 6px 0 var(--panel)}
+.ad:nth-child(1){transform:rotate(-.8deg)}.ad:nth-child(3){transform:rotate(.8deg)}
+.ad-box{--p:50%;position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--panel)}
+.ad-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ad-antes{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ad-bar{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px #0002,0 0 12px #0004;pointer-events:none}
+.ad-bar i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 3px 10px #0005;display:grid;place-items:center;color:#fff;font:700 18px/1 Fredoka,sans-serif;font-style:normal;letter-spacing:-1px}
+.ad-et{position:absolute;top:10px;padding:4px 10px;border-radius:999px;font:600 13px Fredoka,sans-serif;pointer-events:none;transition:opacity .2s}
+.ad-et.l{left:10px;background:#fffffff0;color:var(--ink)}.ad-et.r{right:10px;background:var(--red);color:#fff}
+.ad-box input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ad-box:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.ad figcaption{font:700 22px Caveat,cursive;color:var(--mut);text-align:center;margin-top:4px}
+.ad-tip{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:600 15px Fredoka,sans-serif;color:var(--mut)}
+/* ---------- video ---------- */
+.real-grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:start;margin-top:34px}
+.real-grid .gal{margin-top:0}
+.vid{margin:0;background:var(--ink);border-radius:26px;padding:9px;box-shadow:8px 8px 0 var(--panel);transform:rotate(-1.2deg);position:sticky;top:90px}
+.vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#222}
+.vid figcaption{font:700 21px Caveat,cursive;color:#fff;text-align:center;padding:6px 0 2px}
+@media(max-width:900px){.ads{grid-template-columns:minmax(0,1fr);max-width:460px;margin-inline:auto}.ad:nth-child(n){transform:none}.real-grid{grid-template-columns:minmax(0,1fr)}.vid{position:static;max-width:300px;margin:0 auto 8px}}
+/* ---------- especial series ---------- */
+.especial{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:center;background:var(--night);color:#fff;border-radius:16px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden;box-shadow:8px 8px 0 var(--panel)}
+.especial::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#ffffff07 0 14px,transparent 14px 28px);pointer-events:none}
+.especial>*{position:relative}
+.especial .tag{color:var(--gold)}
+.especial h3{font-size:clamp(26px,3.4vw,36px);line-height:1.08}
+.especial h3 .hand{color:var(--gold);font-size:1.12em}
+.especial p{margin:12px 0 0;color:#ffffffd9}
+.especial ul{list-style:none;padding:0;margin:16px 0 20px;display:flex;flex-wrap:wrap;gap:8px}
+.especial li{background:#ffffff14;border:1px solid #ffffff30;border-radius:999px;padding:5px 13px;font:600 14px Fredoka,sans-serif}
+.especial .nota{font-size:13.5px;color:#ffffff99;margin-top:12px}
+.claqueta{display:grid;place-items:center;aspect-ratio:1;max-width:300px;margin-inline:auto;width:100%;position:relative}
+.claqueta .cl{width:78%;aspect-ratio:4/3;background:#1d1d1d;border-radius:10px;border:3px solid #fff;position:relative;transform:rotate(-6deg);box-shadow:0 14px 30px #0007;display:grid;place-items:center}
+.claqueta .cl::before{content:"";position:absolute;left:-3px;right:-3px;top:-34px;height:30px;border:3px solid #fff;border-radius:6px 6px 0 0;background:repeating-linear-gradient(120deg,#fff 0 18px,#1d1d1d 18px 36px);transform-origin:0 100%;transform:rotate(-12deg);animation:clap 3.4s ease-in-out infinite}
+@keyframes clap{0%,70%,100%{transform:rotate(-12deg)}78%{transform:rotate(0)}86%{transform:rotate(-8deg)}}
+.claqueta .cl span{font:700 clamp(18px,2.4vw,24px)/1.1 Fredoka,sans-serif;text-align:center;padding:0 10px}
+.claqueta .cl span em{display:block;font:700 1.25em Caveat,cursive;color:var(--gold);font-style:normal}
+.claqueta img{position:absolute;width:30%;bottom:2%;filter:drop-shadow(0 6px 6px #0006)}
+.claqueta img.a{left:0;transform:rotate(-4deg)}.claqueta img.b{right:0;transform:rotate(4deg)}
+/* ---------- clientes ---------- */
+#clientes{background:var(--paper);border-block:1.5px dashed var(--line)}
+.opis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+.opi{margin:0;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:16px;box-shadow:6px 6px 0 var(--panel)}
+.opi.foto{display:grid;gap:14px;transform:rotate(-.6deg)}
+.opi.foto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.opi blockquote{margin:0;font:600 clamp(19px,2.2vw,23px)/1.3 Fredoka,sans-serif}
+.opi blockquote::before{content:"“";display:block;font:700 54px/.6 Fredoka,sans-serif;color:var(--red);margin:10px 0 2px}
+.opi figcaption{margin-top:10px;color:var(--mut);font-size:15px}
+.opi figcaption b{color:var(--ink)}
+.estrellas{color:var(--gold);letter-spacing:2px;font-size:17px}
+.opis .col{display:grid;gap:22px}
+.opis .col .opi:nth-child(1){transform:rotate(.7deg)}.opis .col .opi:nth-child(2){transform:rotate(-.5deg)}
+.compartir{margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15.5px}
+.compartir b{font-family:Fredoka,sans-serif}
+@media(max-width:900px){.especial{grid-template-columns:minmax(0,1fr)}.claqueta{max-width:240px;order:-1}.opis{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.opi.foto,.opis .col .opi:nth-child(n){transform:none}}
 @media(max-width:900px){.pasos,.packs{grid-template-columns:minmax(0,1fr)}.packs{max-width:520px;margin-inline:auto}.pasos{max-width:520px;margin-inline:auto;gap:30px}#nosotros .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal figure:nth-child(1){grid-column:1/-1;grid-row:auto}.gal figure:nth-child(1) img{height:auto;aspect-ratio:4/3}}
 @media(max-width:520px){.hacemos{grid-template-columns:minmax(0,1fr)}.cierre .deco{display:none}.hero .ctas .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc,.speech,.sparkle{opacity:1}.sparkle{display:none}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -187,8 +253,8 @@ footer .compre{background:#ffffff14;border:1px dashed #ffffff55;border-radius:10
 <body>
 
 <header class="top"><div class="wrap">
-<a href="#inicio" aria-label="Inicio"><img src="img/logo.webp" alt="Coloreándonos Mx" width="600" height="155"></a>
-<nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#packs">Packs</a><a href="#fotos">Fotos reales</a><a href="#nosotros">Quiénes somos</a><a href="#preguntas">Preguntas</a></nav>
+<a href="#inicio" aria-label="Inicio"><img decoding="async" src="img/logo.webp" alt="Coloreándonos Mx" width="600" height="155"></a>
+<nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#antes">Antes y después</a><a href="#packs">Packs</a><a href="#clientes">Clientes</a><a href="#nosotros">Quiénes somos</a><a href="#preguntas">Preguntas</a></nav>
 <a class="btn red" href="https://ig.me/m/coloreandonosmx" target="_blank" rel="noopener">Pedir</a>
 </div></header>
 
@@ -206,16 +272,16 @@ footer .compre{background:#ffffff14;border:1px dashed #ffffff55;border-radius:10
 </div>
 <div class="stage" aria-label="Escena navideña de papel: casitas, pinos, una pareja en figura, muñeco de nieve, regalos, un gato y un perro" role="img">
 <div class="ground"></div>
-<div class="pc p-jen"><img src="img/jengibre.webp" alt=""></div>
-<div class="pc p-tal"><img src="img/taller.webp" alt=""></div>
-<div class="pc p-pc"><img src="img/pino.webp" alt=""></div>
-<div class="pc p-pg"><img src="img/pino.webp" alt=""></div>
-<div class="pc p-reg"><img src="img/regalos.webp" alt=""></div>
-<div class="pc p-pap bob"><img src="img/papa.webp" alt=""></div>
-<div class="pc p-mam bob"><img src="img/mama.webp" alt=""></div>
-<div class="pc p-mun bob"><img src="img/muneco.webp" alt=""></div>
-<div class="pc p-gat bob"><img src="img/gato.webp" alt=""></div>
-<div class="pc p-per bob"><img src="img/perro.webp" alt=""></div>
+<div class="pc p-jen"><img decoding="async" src="img/jengibre.webp" alt=""></div>
+<div class="pc p-tal"><img decoding="async" src="img/taller.webp" alt=""></div>
+<div class="pc p-pc"><img decoding="async" src="img/pino.webp" alt=""></div>
+<div class="pc p-pg"><img decoding="async" src="img/pino.webp" alt=""></div>
+<div class="pc p-reg"><img decoding="async" src="img/regalos.webp" alt=""></div>
+<div class="pc p-pap bob"><img decoding="async" src="img/papa.webp" alt=""></div>
+<div class="pc p-mam bob"><img decoding="async" src="img/mama.webp" alt=""></div>
+<div class="pc p-mun bob"><img decoding="async" src="img/muneco.webp" alt=""></div>
+<div class="pc p-gat bob"><img decoding="async" src="img/gato.webp" alt=""></div>
+<div class="pc p-per bob"><img decoding="async" src="img/perro.webp" alt=""></div>
 <span class="sparkle s1"></span><span class="sparkle s2"></span><span class="sparkle s3"></span><span class="sparkle s4"></span>
 <span class="speech">¡somos nosotros!</span>
 </div>
@@ -232,10 +298,22 @@ footer .compre{background:#ffffff14;border:1px dashed #ffffff55;border-radius:10
 <h2>De su foto… a su figura de papel</h2>
 <p class="lead">Tú nos mandas las fotos y nosotros hacemos el resto. A ustedes solo les toca lo divertido: armarlo juntos.</p>
 <ol class="pasos">
-<li class="rv"><div class="pic cover"><img src="img/paso-foto.webp" alt="Foto de una pareja tomada con el celular" loading="lazy"></div><h3>Nos mandas sus fotos</h3><p>Una foto de cada quien (y de su mascota) por mensaje. Nos dices qué casita o escenario les gusta.</p></li>
-<li class="rv"><div class="pic"><div class="duo"><img src="img/papa.webp" alt="Figura pixel de un hombre con suéter navideño" loading="lazy"><img src="img/mama.webp" alt="Figura pixel de una mujer con vestido navideño" loading="lazy"></div></div><h3>Diseñamos sus figuras</h3><p>Cada cara y cada outfit navideño se hace a mano, en estilo pixel, para que se parezcan a ustedes.</p></li>
-<li class="rv"><div class="pic cover"><img src="img/real-escena.webp" alt="Escena navideña de papel ya armada sobre una mesa" loading="lazy"></div><h3>Lo arman juntos</h3><p>Llega en un libro engargolado con instructivo animado y QR. Recortan, doblan, pegan… ¡y listo su centro de mesa!</p></li>
+<li class="rv"><div class="pic cover"><img decoding="async" src="img/paso-foto.webp" alt="Foto de una pareja tomada con el celular" loading="lazy"></div><h3>Nos mandas sus fotos</h3><p>Una foto de cada quien (y de su mascota) por mensaje. Nos dices qué casita o escenario les gusta.</p></li>
+<li class="rv"><div class="pic"><div class="duo"><img decoding="async" src="img/papa.webp" alt="Figura pixel de un hombre con suéter navideño" loading="lazy"><img decoding="async" src="img/mama.webp" alt="Figura pixel de una mujer con vestido navideño" loading="lazy"></div></div><h3>Diseñamos sus figuras</h3><p>Cada cara y cada outfit navideño se hace a mano, en estilo pixel, para que se parezcan a ustedes.</p></li>
+<li class="rv"><div class="pic cover"><img decoding="async" src="img/real-escena.webp" alt="Escena navideña de papel ya armada sobre una mesa" loading="lazy"></div><h3>Lo arman juntos</h3><p>Llega en un libro engargolado con instructivo animado y QR. Recortan, doblan, pegan… ¡y listo su centro de mesa!</p></li>
 </ol>
+</div></section>
+
+<section id="antes"><div class="wrap center">
+<span class="tag">Antes y después</span>
+<h2>Así se transforman <span class="hand">en papel</span></h2>
+<p class="lead">Fotos reales de clientes y cómo quedaron sus figuras ya armadas. Desliza la barrita para compararlas.</p>
+<div class="ads">
+<figure class="ad rv"><div class="ad-box"><img decoding="async" src="img/ad-pareja-despues.webp" alt="Las figuras de papel de Yisel y Francisco ya armadas" loading="lazy"><div class="ad-antes"><img decoding="async" src="img/ad-pareja-antes.webp" alt="Foto de Yisel y Francisco" loading="lazy"></div><span class="ad-et l">Su foto</span><span class="ad-et r">En papel</span><span class="ad-bar" aria-hidden="true"><i>‹ ›</i></span><input type="range" min="0" max="100" value="50" aria-label="Comparar la foto con la figura: Yisel y Francisco"></div><figcaption>Yisel y Francisco</figcaption></figure>
+<figure class="ad rv"><div class="ad-box"><img decoding="async" src="img/ad-gato-despues.webp" alt="La figura de papel del gato ya armada, en la mano" loading="lazy"><div class="ad-antes"><img decoding="async" src="img/ad-gato-antes.webp" alt="Foto de un gato naranja" loading="lazy"></div><span class="ad-et l">Su foto</span><span class="ad-et r">En papel</span><span class="ad-bar" aria-hidden="true"><i>‹ ›</i></span><input type="range" min="0" max="100" value="50" aria-label="Comparar la foto con la figura: Su gatito"></div><figcaption>Su gatito</figcaption></figure>
+<figure class="ad rv"><div class="ad-box"><img decoding="async" src="img/ad-perro-despues.webp" alt="La figura de papel del perro ya armada, en la mano" loading="lazy"><div class="ad-antes"><img decoding="async" src="img/ad-perro-antes.webp" alt="Foto de un perro negro con manchas" loading="lazy"></div><span class="ad-et l">Su foto</span><span class="ad-et r">En papel</span><span class="ad-bar" aria-hidden="true"><i>‹ ›</i></span><input type="range" min="0" max="100" value="50" aria-label="Comparar la foto con la figura: Su perrito"></div><figcaption>Su perrito</figcaption></figure>
+</div>
+<p class="ad-tip"><span aria-hidden="true">👆</span> Arrastra a la izquierda o a la derecha</p>
 </div></section>
 
 <section id="packs"><div class="wrap">
@@ -243,36 +321,64 @@ footer .compre{background:#ffffff14;border:1px dashed #ffffff55;border-radius:10
 <h2>Elige su pack</h2>
 <p class="lead">Todos son 100% personalizados y vienen impresos (con pegamento incluido) o en digital para imprimir en casa.</p>
 <ul class="packs">
-<li class="pack rv"><img src="img/pareja.webp" alt="Pack Pareja: su Navidad en pareja con sus caras" width="640" height="640" loading="lazy"><div class="in">
+<li class="pack rv"><img decoding="async" src="img/pareja.webp" alt="Pack Pareja: su Navidad en pareja con sus caras" width="640" height="640" loading="lazy"><div class="in">
 <h3>Pack Pareja</h3><p class="hand">regalo o cita navideña</p>
 <ul><li>2 figuras: ustedes dos, con su cara y outfit navideño</li><li>1 casita a elegir entre 4</li><li>Base nevada, 2 pinos, muñeco de nieve y regalitos</li><li>Libro engargolado con portada póster con sus nombres</li><li>Su perrito o michi en pixel (opcional)</li></ul>
 <div class="chips"><span>Impreso con pegamento</span><span>Digital (PDF)</span></div>
 <a class="btn red" href="https://ig.me/m/coloreandonosmx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Pedir Pack Pareja</a>
 </div></li>
-<li class="pack rv"><img src="img/familia.webp" alt="Pack Familia: su familia en papel con sus caras" width="640" height="640" loading="lazy"><div class="in">
+<li class="pack rv"><img decoding="async" src="img/familia.webp" alt="Pack Familia: su familia en papel con sus caras" width="640" height="640" loading="lazy"><div class="in">
 <h3>Pack Familia</h3><p class="hand">para armarlo juntos en Nochebuena</p>
 <ul><li>Toda la familia con sus caras: hasta 6 personas y 2 mascotas</li><li>2 edificios: 1 de 4 escenarios</li><li>Base nevada con extensión, 4 pinos, muñeco de nieve y más de 15 regalos</li><li>Letrero con su apellido</li><li>Libro engargolado con su portada personalizada</li></ul>
 <div class="chips"><span>Impreso con pegamento</span><span>Digital (PDF)</span></div>
 <a class="btn red" href="https://ig.me/m/coloreandonosmx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Pedir Pack Familia</a>
 </div></li>
-<li class="pack rv"><img src="img/ninos.webp" alt="Pack Niños: su peque en su propio libro para colorear" width="640" height="640" loading="lazy"><div class="in">
+<li class="pack rv"><img decoding="async" src="img/ninos.webp" alt="Pack Niños: su peque en su propio libro para colorear" width="640" height="640" loading="lazy"><div class="in">
 <h3>Pack Niños</h3><p class="hand">su peque es el protagonista</p>
 <ul><li>Libro para colorear con su nombre y lo que más le gusta</li><li>Actividades y 8 vales especiales</li><li>Su figura para armar, con su cara</li><li>¡Y su mascota para armar!</li><li>Instructivo con QR</li></ul>
 <div class="chips"><span>Impreso con pegamento</span><span>Digital (PDF)</span></div>
 <a class="btn red" href="https://ig.me/m/coloreandonosmx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Pedir Pack Niños</a>
 </div></li>
 </ul>
+<div class="especial rv">
+<div>
+<span class="tag">Pedido especial ✨</span>
+<h3>¿Su serie o película favorita? <span class="hand">¡también la hacemos!</span></h3>
+<p>Armamos paquetes y escenarios personalizados inspirados en la serie, película o caricatura que más les gusta: ustedes como los personajes, con su escenario y sus detalles, para regalar o para armar juntos.</p>
+<ul><li>Figuras con sus caras</li><li>Escenario a su medida</li><li>Pareja, familia o amigos</li><li>Cumpleaños y aniversarios</li></ul>
+<a class="btn gold" href="https://ig.me/m/coloreandonosmx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Cuéntanos tu idea</a>
+<p class="nota">Cada pedido especial se cotiza según la idea y el número de figuras.</p>
+</div>
+<div class="claqueta" aria-hidden="true"><div class="cl"><span>Su historia<em>en papel</em></span></div><img class="a" src="img/papa.webp" alt=""><img class="b" src="img/mama.webp" alt=""></div>
+</div>
 </div></section>
 
 <section id="fotos"><div class="wrap">
 <span class="tag">Nada de renders: así se ve de verdad</span>
-<h2>Fotos reales, armado en casa</h2>
+<h2>Fotos y video reales, armado en casa</h2>
+<div class="real-grid">
+<figure class="vid rv"><video src="img/armando.mp4" poster="img/armando-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: recortando, pegando y la escena navideña de papel ya armada"></video><figcaption>así se arma ✂️</figcaption></figure>
 <div class="gal">
-<figure class="rv"><img src="img/real-vertical.webp" alt="Escena navideña de papel completa con flores detrás" loading="lazy"><figcaption>su rincón navideño</figcaption></figure>
-<figure class="rv"><img src="img/real-pareja.webp" alt="Las dos figuras de la pareja con sus caras" loading="lazy"><figcaption>con sus caras</figcaption></figure>
-<figure class="rv"><img src="img/escenario.webp" alt="Escenario con dos casitas, figuras, pinos y regalos" loading="lazy"><figcaption>¡toda la familia!</figcaption></figure>
-<figure class="rv"><img src="img/hoja.webp" alt="Hoja impresa con las piezas de una figura listas para recortar" loading="lazy"><figcaption>listo para recortar</figcaption></figure>
-<figure class="rv"><img src="img/real-escena.webp" alt="Escena armada con gato y perro de papel" loading="lazy"><figcaption>y sus mascotas</figcaption></figure>
+<figure class="rv"><img decoding="async" src="img/real-vertical.webp" alt="Escena navideña de papel completa con flores detrás" loading="lazy"><figcaption>su rincón navideño</figcaption></figure>
+<figure class="rv"><img decoding="async" src="img/real-pareja.webp" alt="Las dos figuras de la pareja con sus caras" loading="lazy"><figcaption>con sus caras</figcaption></figure>
+<figure class="rv"><img decoding="async" src="img/escenario.webp" alt="Escenario con dos casitas, figuras, pinos y regalos" loading="lazy"><figcaption>¡toda la familia!</figcaption></figure>
+<figure class="rv"><img decoding="async" src="img/hoja.webp" alt="Hoja impresa con las piezas de una figura listas para recortar" loading="lazy"><figcaption>listo para recortar</figcaption></figure>
+<figure class="rv"><img decoding="async" src="img/real-escena.webp" alt="Escena armada con gato y perro de papel" loading="lazy"><figcaption>y sus mascotas</figcaption></figure>
+</div>
+</div>
+</div></section>
+
+<section id="clientes"><div class="wrap">
+<span class="tag">Clientes felices</span>
+<h2>Lo que nos comparten <span class="hand">en sus historias</span></h2>
+<p class="lead">Esto lo publicaron nuestros clientes en Instagram cuando recibieron su pedido.</p>
+<div class="opis">
+<figure class="opi foto rv"><img src="img/cliente-yisel.webp" alt="Yisel y Francisco en una foto con forma de corazón y, enfrente, sus dos figuras de papel armadas" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>¡Me encantó el resultado! ¡Gracias!</blockquote><figcaption><b>Francisco</b> · sus figuras de papel con Yisel</figcaption></div></figure>
+<div class="col">
+<figure class="opi rv"><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>Se los súper recomiendo 10/10.</blockquote><figcaption><b>Cliente</b> · libro para colorear de pareja</figcaption></figure>
+<figure class="opi rv"><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>Coloreando nuestros momentos juntos.</blockquote><figcaption><b>Francisco</b> · libro para colorear de pareja</figcaption></figure>
+<p class="compartir rv"><span aria-hidden="true">📸</span><span>¿Ya tienes el tuyo? Etiquétanos en tu historia, <b>@coloreandonosmx</b>, y te compartimos.</span></p>
+</div>
 </div>
 </div></section>
 
@@ -280,12 +386,13 @@ footer .compre{background:#ffffff14;border:1px dashed #ffffff55;border-radius:10
 <div class="rv">
 <span class="tag">Quiénes somos</span>
 <h2>Aquí <span class="hand">tú eres el protagonista</span></h2>
-<p>Somos Coloreándonos Mx, un pequeño estudio creativo de Hermosillo, Sonora. Lo fundó Marco, diseñador gráfico, con una idea: que los regalos se sientan hechos para ti, no sacados de internet.</p>
+<p>Somos Coloreándonos Mx, un pequeño negocio de Hermosillo, Sonora, creado por Marco, estudiante de diseño gráfico. Empezó con una idea: que los regalos se sientan hechos para ti, no sacados de internet. Cada pedido lo diseñamos a mano, desde aquí.</p>
 <p>Mezclamos lo de siempre (papel, colores, tijeras y pegamento) con diseño digital para convertir a personas reales y a sus mascotas en personajes de su propia historia. Algo para hacer juntos, sin pantallas.</p>
 <ul class="hacemos">
 <li>Figuras armables<small>de ustedes y sus mascotas, para cualquier ocasión</small></li>
 <li>Libros para colorear<small>personalizados: parejas, cumpleaños, Día del Niño</small></li>
 <li>Stickers personalizados<small>con sus caricaturas y frases</small></li>
+<li>Escenarios de sus series y películas<small>pedidos especiales, a su medida</small></li>
 <li>Eventos y empresas<small>pedidos por volumen</small></li>
 </ul>
 </div>
@@ -304,6 +411,7 @@ footer .compre{background:#ffffff14;border:1px dashed #ffffff55;border-radius:10
 <details class="rv"><summary>¿Cuál es la diferencia entre impreso y digital?</summary><p>El impreso llega listo para recortar y armar, en libro engargolado y con su barra de pegamento. El digital es igual de personalizado, en PDF para imprimir en casa, y es más económico.</p></details>
 <details class="rv"><summary>¿Hacen envíos?</summary><p>Sí. Entregamos en Hermosillo y enviamos a todo México por paquetería (la guía se cotiza aparte). El digital llega por mensaje, sin envío.</p></details>
 <details class="rv"><summary>¿Hasta cuándo puedo pedir?</summary><p>Los pedidos impresos son hasta el 18 de diciembre para que lleguen antes de Navidad. El digital lo puedes pedir después.</p></details>
+<details class="rv"><summary>¿Pueden hacerlo de nuestra serie o película favorita?</summary><p>¡Sí! Hacemos paquetes y escenarios personalizados inspirados en la serie, película o caricatura que les guste, con sus caras. Escríbenos con su idea y te cotizamos.</p></details>
 <details class="rv"><summary>¿Es difícil de armar?</summary><p>Para nada. Todo trae instructivo con QR que abre una guía animada paso a paso. Es perfecto para armarlo en familia o en pareja.</p></details>
 <details class="rv"><summary>¿Puedo agregar más personas o mascotas?</summary><p>¡Claro! Escríbenos y lo armamos a su medida.</p></details>
 </div>
@@ -318,7 +426,7 @@ footer .compre{background:#ffffff14;border:1px dashed #ffffff55;border-radius:10
 </section>
 
 <footer><div class="wrap">
-<div><img src="img/logo.webp" alt="Coloreándonos Mx" width="600" height="155" loading="lazy"><p style="margin:10px 0 0">Hecho a mano en Hermosillo, Sonora · <a href="https://www.instagram.com/coloreandonosmx/" target="_blank" rel="noopener">@coloreandonosmx</a></p></div>
+<div><img decoding="async" src="img/logo.webp" alt="Coloreándonos Mx" width="600" height="155" loading="lazy"><p style="margin:10px 0 0">Hecho a mano en Hermosillo, Sonora · <a href="https://www.instagram.com/coloreandonosmx/" target="_blank" rel="noopener">@coloreandonosmx</a></p></div>
 <div class="compre">¿Ya tienes tu pack? <a href="../">Ver el instructivo de armado →</a></div>
 </div></footer>
 
@@ -329,6 +437,32 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => io.observe(el));
 } else els.forEach(el => el.classList.add('in'));
+}
+
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.ad-box').forEach(box => {
+  const inp = box.querySelector('input'), el = box.querySelector('.ad-et.l'), er = box.querySelector('.ad-et.r'); let drag = false, touched = false;
+  const set = v => { v = Math.max(0, Math.min(100, v)); box.style.setProperty('--p', v + '%'); inp.value = Math.round(v); el.style.opacity = v < 20 ? 0 : 1; er.style.opacity = v > 80 ? 0 : 1; };
+  const fromX = x => { const r = box.getBoundingClientRect(); set((x - r.left) / r.width * 100); };
+  box.addEventListener('pointerdown', e => { drag = true; touched = true; box.setPointerCapture(e.pointerId); fromX(e.clientX); });
+  box.addEventListener('pointermove', e => { if (drag) fromX(e.clientX); });
+  const end = () => { drag = false; }; box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  inp.addEventListener('input', () => { touched = true; set(+inp.value); });
+  if (reduce || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.disconnect();
+    const t0 = performance.now() + 500, D = 2200;
+    const step = now => { if (touched) return; const t = (now - t0) / D; if (t < 0) return requestAnimationFrame(step);
+      if (t >= 1) return set(50); set(50 + Math.sin(t * Math.PI * 2) * -30); requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  io.observe(box);
+});
+if ('IntersectionObserver' in window) document.querySelectorAll('.hero,.cinta').forEach(el => new IntersectionObserver(es => es.forEach(e => el.classList.toggle('off', !e.isIntersecting))).observe(el));
+const v = document.querySelector('.vid video');
+if (v) { if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+  else if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v); }
 }
 </script>
 </body>
