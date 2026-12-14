@@ -230,9 +230,9 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 .claqueta img.a{left:0;transform:rotate(-4deg)}.claqueta img.b{right:0;transform:rotate(4deg)}
 /* ---------- clientes ---------- */
 #clientes{background:var(--paper);border-block:1.5px dashed var(--line)}
-.opis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px;align-items:start}
+.opis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px;align-items:start}
 .opis-pie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:26px;align-items:center}
-.opis .opi:nth-child(2){transform:rotate(.7deg)}.opis .opi:nth-child(3){transform:rotate(-.4deg)}
+.opis .opi:nth-child(2){transform:rotate(.7deg)}.opis .opi:nth-child(3){transform:rotate(-.4deg)}.opis .opi:nth-child(4){transform:rotate(.5deg)}
 .opi{margin:0;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:16px;box-shadow:6px 6px 0 var(--panel)}
 .opi.foto{display:grid;gap:14px;transform:rotate(-.6deg)}
 .opi.foto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
@@ -246,7 +246,7 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 .opis .col .opi:nth-child(1){transform:rotate(.7deg)}.opis .col .opi:nth-child(2){transform:rotate(-.5deg)}
 .compartir{margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15.5px}
 .compartir b{font-family:Fredoka,sans-serif}
-@media(max-width:900px){.especial{grid-template-columns:minmax(0,1fr)}.claqueta{max-width:240px;order:-1}.opis,.opis-pie{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}.opis .opi:nth-child(n),.opi.foto{transform:none}}
+@media(max-width:900px){.especial{grid-template-columns:minmax(0,1fr)}.claqueta{max-width:240px;order:-1}.opis-pie{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.opis .opi:nth-child(n),.opi.foto{transform:none}}
 /* ---------- bazar ---------- */
 #bazar{background:var(--cream)}
 .bazar{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:30px;align-items:center;margin-top:34px}
@@ -263,6 +263,14 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 .bazar-txt a{color:var(--red);font-weight:800}
 @media(max-width:900px){.bazar{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.bazar .vid{max-width:270px;margin:0 auto;transform:none}.bazar-fotos figure:nth-child(n){transform:none}}
 @media(max-width:520px){.bazar-fotos{grid-template-columns:minmax(0,1fr)}}
+.ped-tit{margin:44px 0 0;font-size:clamp(24px,3vw,30px)}
+.pedidos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.pedidos figure{margin:0;background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:9px 9px 6px;box-shadow:5px 5px 0 var(--panel)}
+.pedidos figure:nth-child(1){transform:rotate(-.8deg)}.pedidos figure:nth-child(3){transform:rotate(.8deg)}
+.pedidos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.pedidos figcaption{font:700 20px Caveat,cursive;color:var(--mut);text-align:center;margin-top:3px}
+@media(max-width:1100px){.opis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.opis,.pedidos{grid-template-columns:minmax(0,1fr)}.pedidos figure:nth-child(n){transform:none}}
 @media(max-width:900px){.pasos,.packs{grid-template-columns:minmax(0,1fr)}.packs{max-width:520px;margin-inline:auto}.pasos{max-width:520px;margin-inline:auto;gap:30px}#nosotros .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal figure:nth-child(1){grid-column:1/-1;grid-row:auto}.gal figure:nth-child(1) img{height:auto;aspect-ratio:4/3}}
 @media(max-width:520px){.hacemos{grid-template-columns:minmax(0,1fr)}.cierre .deco{display:none}.hero .ctas .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc,.speech,.sparkle{opacity:1}.sparkle{display:none}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -395,10 +403,17 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <figure class="opi foto rv"><img decoding="async" src="img/cliente-yisel.webp" alt="Yisel y Francisco en una foto con forma de corazón y, enfrente, sus dos figuras de papel armadas" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>¡Me encantó el resultado! ¡Gracias!</blockquote><figcaption><b>Francisco</b> · sus figuras de papel con Yisel</figcaption></div></figure>
 <figure class="opi foto rv"><img decoding="async" src="img/cliente-andres.webp" alt="Libro para colorear de pareja con la portada ilustrada de Andrés y su pareja, sostenido al aire libre" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>Se los súper recomiendo 10/10.</blockquote><figcaption><b>Andrés</b> · su libro para colorear de pareja</figcaption></div></figure>
 <figure class="opi foto rv"><img decoding="async" src="img/cliente-nestor.webp" alt="Néstor y su pareja en una selfie junto a sus dos figuras de papel armadas, sobre su libro para colorear" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><p class="cuenta">Compartió en su historia sus figuras ya armadas, junto a su libro para colorear de pareja.</p><figcaption><b>Néstor</b> · figuras de papel y libro de pareja</figcaption></div></figure>
+<figure class="opi foto rv"><img decoding="async" src="img/cliente-monica.webp" alt="Portada ilustrada del libro para colorear de Mónica y su pareja, junto a una caja de colores" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><p class="cuenta">Compartió su libro para colorear de pareja, listo para pintarlo con sus colores.</p><figcaption><b>Mónica</b> · su libro para colorear de pareja</figcaption></div></figure>
 </div>
 <div class="opis-pie">
 <figure class="opi rv"><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>Coloreando nuestros momentos juntos.</blockquote><figcaption><b>Francisco</b> · libro para colorear de pareja</figcaption></figure>
 <p class="compartir rv"><span aria-hidden="true">📸</span><span>¿Ya tienes el tuyo? Etiquétanos en tu historia, <b>@coloreandonosmx</b>, y te compartimos.</span></p>
+</div>
+<h3 class="ped-tit rv">Así salen sus pedidos</h3>
+<div class="pedidos">
+<figure class="rv"><img decoding="async" src="img/pedido-impresora.webp" alt="Libros para colorear de pareja recién impresos, apilados junto a la impresora" loading="lazy"><figcaption>recién impresos</figcaption></figure>
+<figure class="rv"><img decoding="async" src="img/pedido-imprimiendo.webp" alt="Páginas de figuras para armar y portadas ilustradas de libros de pareja" loading="lazy"><figcaption>cada portada, con sus caras</figcaption></figure>
+<figure class="rv"><img decoding="async" src="img/pedido-libros.webp" alt="Dos libros para colorear de pareja: uno en blanco y otro ya coloreado" loading="lazy"><figcaption>¡y así quedan coloreados!</figcaption></figure>
 </div>
 </div></section>
 
