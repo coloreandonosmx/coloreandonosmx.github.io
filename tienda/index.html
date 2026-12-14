@@ -273,6 +273,36 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 @media(max-width:600px){.opis,.pedidos{grid-template-columns:minmax(0,1fr)}.pedidos figure:nth-child(n){transform:none}}
 @media(max-width:900px){.pasos,.packs{grid-template-columns:minmax(0,1fr)}.packs{max-width:520px;margin-inline:auto}.pasos{max-width:520px;margin-inline:auto;gap:30px}#nosotros .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal figure:nth-child(1){grid-column:1/-1;grid-row:auto}.gal figure:nth-child(1) img{height:auto;aspect-ratio:4/3}}
 @media(max-width:520px){.hacemos{grid-template-columns:minmax(0,1fr)}.cierre .deco{display:none}.hero .ctas .btn{flex:1 1 100%}}
+/* ---------- celular: carruseles y menú deslizable ---------- */
+.top .secnav,.dots,.ad-tabs,.desliza{display:none}
+@media(max-width:980px){
+ html{scroll-padding-top:112px}
+ .top .secnav{display:flex;margin:0;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 max(4vw,18px) 10px;scroll-padding-inline:18px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .top .secnav::-webkit-scrollbar{display:none}
+ .top .secnav a{flex:none;color:#fff;text-decoration:none;font:600 14px Fredoka,sans-serif;padding:6px 13px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2e;white-space:nowrap}
+ .top .secnav a[aria-current="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+}
+@media(max-width:760px){
+ .carr{display:flex!important;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:22px calc(-1*max(4vw,18px)) 0!important;padding:22px max(4vw,18px) 12px;scroll-padding-inline:max(4vw,18px);max-width:none!important}
+ .carr::-webkit-scrollbar{display:none}
+ .carr>*{flex:0 0 84%;scroll-snap-align:start;transform:none!important;grid-column:auto!important;grid-row:auto!important}
+ .js .carr>.rv{opacity:1;transform:none;transition:none}
+ .carr.gal img,.carr.gal figure:nth-child(1) img{height:auto;aspect-ratio:4/3}
+ .carr.packs>*{flex-basis:86%}
+ .carr.opis>*{flex-basis:80%}
+ .dots{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:2px}
+ .dots button{width:26px;height:26px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+ .dots button::before{content:"";width:8px;height:8px;border-radius:5px;background:var(--line);transition:width .25s,background .25s}
+ .dots button[aria-current="true"]::before{width:22px;background:var(--red)}
+ .desliza{display:block;text-align:center;font:600 13px Fredoka,sans-serif;color:var(--mut);margin-top:-2px}
+ #nosotros .dots button::before{background:#ffffff40}
+ .ad-tabs{display:flex;gap:6px;justify-content:center;margin:22px auto 0;background:var(--panel);padding:5px;border-radius:999px;width:max-content;max-width:100%}
+ .ad-tabs button{border:0;background:none;font:600 15px Fredoka,sans-serif;color:var(--mut);padding:8px 14px;border-radius:999px;cursor:pointer}
+ .ad-tabs button[aria-selected="true"]{background:var(--red);color:#fff;box-shadow:0 2px 0 var(--red-d)}
+ .ads{margin-top:16px!important}
+ .ads .ad:not(.on){display:none}
+ .ad-tip{display:none}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc,.speech,.sparkle{opacity:1}.sparkle{display:none}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -283,7 +313,9 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <a href="#inicio" aria-label="Inicio"><img decoding="async" src="img/logo.webp" alt="Coloreándonos Mx" width="600" height="155"></a>
 <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#antes">Antes y después</a><a href="#packs">Packs</a><a href="#clientes">Clientes</a><a href="#nosotros">Quiénes somos</a><a href="#preguntas">Preguntas</a></nav>
 <a class="btn red" href="https://ig.me/m/coloreandonosmx" target="_blank" rel="noopener">Pedir</a>
-</div></header>
+</div>
+<nav class="secnav" aria-label="Ir a una sección"><a href="#como">Cómo funciona</a><a href="#antes">Antes y después</a><a href="#packs">Packs</a><a href="#fotos">Fotos y video</a><a href="#clientes">Clientes</a><a href="#bazar">Bazar</a><a href="#nosotros">Nosotros</a><a href="#preguntas">Preguntas</a></nav>
+</header>
 
 <section class="hero" id="inicio">
 <div class="snow"></div><div class="snow b"></div>
@@ -324,7 +356,7 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <span class="tag">Así de fácil</span>
 <h2>De su foto… a su figura de papel</h2>
 <p class="lead">Tú nos mandas las fotos y nosotros hacemos el resto. A ustedes solo les toca lo divertido: armarlo juntos.</p>
-<ol class="pasos">
+<ol class="pasos carr" data-carr="pasos">
 <li class="rv"><div class="pic cover"><img decoding="async" src="img/paso-foto.webp" alt="Foto de una pareja tomada con el celular" loading="lazy"></div><h3>Nos mandas sus fotos</h3><p>Una foto de cada quien (y de su mascota) por mensaje. Nos dices qué casita o escenario les gusta.</p></li>
 <li class="rv"><div class="pic"><div class="duo"><img decoding="async" src="img/papa.webp" alt="Figura pixel de un hombre con suéter navideño" loading="lazy"><img decoding="async" src="img/mama.webp" alt="Figura pixel de una mujer con vestido navideño" loading="lazy"></div></div><h3>Diseñamos sus figuras</h3><p>Cada cara y cada outfit navideño se hace a mano, en estilo pixel, para que se parezcan a ustedes.</p></li>
 <li class="rv"><div class="pic cover"><img decoding="async" src="img/real-escena.webp" alt="Escena navideña de papel ya armada sobre una mesa" loading="lazy"></div><h3>Lo arman juntos</h3><p>Llega en un libro engargolado con instructivo animado y QR. Recortan, doblan, pegan… ¡y listo su centro de mesa!</p></li>
@@ -347,7 +379,7 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <span class="tag">Navidad 2026</span>
 <h2>Elige su pack</h2>
 <p class="lead">Todos son 100% personalizados y vienen impresos (con pegamento incluido) o en digital para imprimir en casa.</p>
-<ul class="packs">
+<ul class="packs carr" data-carr="packs">
 <li class="pack rv"><img decoding="async" src="img/pareja.webp" alt="Pack Pareja: su Navidad en pareja con sus caras" width="640" height="640" loading="lazy"><div class="in">
 <h3>Pack Pareja</h3><p class="hand">regalo o cita navideña</p>
 <ul><li>2 figuras: ustedes dos, con su cara y outfit navideño</li><li>1 casita a elegir entre 4</li><li>Base nevada, 2 pinos, muñeco de nieve y regalitos</li><li>Libro engargolado con portada póster con sus nombres</li><li>Su perrito o michi en pixel (opcional)</li></ul>
@@ -385,7 +417,7 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <h2>Fotos y video reales, armado en casa</h2>
 <div class="real-grid">
 <figure class="vid rv"><video src="img/armando.mp4" poster="img/armando-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: recortando, pegando y la escena navideña de papel ya armada"></video><figcaption>así se arma ✂️</figcaption></figure>
-<div class="gal">
+<div class="gal carr" data-carr="gal">
 <figure class="rv"><img decoding="async" src="img/real-vertical.webp" alt="Escena navideña de papel completa con flores detrás" loading="lazy"><figcaption>su rincón navideño</figcaption></figure>
 <figure class="rv"><img decoding="async" src="img/real-pareja.webp" alt="Las dos figuras de la pareja con sus caras" loading="lazy"><figcaption>con sus caras</figcaption></figure>
 <figure class="rv"><img decoding="async" src="img/escenario.webp" alt="Escenario con dos casitas, figuras, pinos y regalos" loading="lazy"><figcaption>¡toda la familia!</figcaption></figure>
@@ -399,7 +431,7 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <span class="tag">Clientes felices</span>
 <h2>Lo que nos comparten <span class="hand">en sus historias</span></h2>
 <p class="lead">Esto lo publicaron nuestros clientes en Instagram cuando recibieron su pedido.</p>
-<div class="opis">
+<div class="opis carr" data-carr="opis">
 <figure class="opi foto rv"><img decoding="async" src="img/cliente-yisel.webp" alt="Yisel y Francisco en una foto con forma de corazón y, enfrente, sus dos figuras de papel armadas" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>¡Me encantó el resultado! ¡Gracias!</blockquote><figcaption><b>Francisco</b> · sus figuras de papel con Yisel</figcaption></div></figure>
 <figure class="opi foto rv"><img decoding="async" src="img/cliente-andres.webp" alt="Libro para colorear de pareja con la portada ilustrada de Andrés y su pareja, sostenido al aire libre" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><blockquote>Se los súper recomiendo 10/10.</blockquote><figcaption><b>Andrés</b> · su libro para colorear de pareja</figcaption></div></figure>
 <figure class="opi foto rv"><img decoding="async" src="img/cliente-nestor.webp" alt="Néstor y su pareja en una selfie junto a sus dos figuras de papel armadas, sobre su libro para colorear" loading="lazy"><div><span class="estrellas" aria-label="5 estrellas">★★★★★</span><p class="cuenta">Compartió en su historia sus figuras ya armadas, junto a su libro para colorear de pareja.</p><figcaption><b>Néstor</b> · figuras de papel y libro de pareja</figcaption></div></figure>
@@ -410,7 +442,7 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <p class="compartir rv"><span aria-hidden="true">📸</span><span>¿Ya tienes el tuyo? Etiquétanos en tu historia, <b>@coloreandonosmx</b>, y te compartimos.</span></p>
 </div>
 <h3 class="ped-tit rv">Así salen sus pedidos</h3>
-<div class="pedidos">
+<div class="pedidos carr" data-carr="pedidos">
 <figure class="rv"><img decoding="async" src="img/pedido-impresora.webp" alt="Libros para colorear de pareja recién impresos, apilados junto a la impresora" loading="lazy"><figcaption>recién impresos</figcaption></figure>
 <figure class="rv"><img decoding="async" src="img/pedido-imprimiendo.webp" alt="Páginas de figuras para armar y portadas ilustradas de libros de pareja" loading="lazy"><figcaption>cada portada, con sus caras</figcaption></figure>
 <figure class="rv"><img decoding="async" src="img/pedido-libros.webp" alt="Dos libros para colorear de pareja: uno en blanco y otro ya coloreado" loading="lazy"><figcaption>¡y así quedan coloreados!</figcaption></figure>
@@ -423,7 +455,7 @@ a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manip
 <p class="lead">Estuvimos con nuestro puesto en el bazar de la Explanada de Matemáticas de la UNISON, aquí en Hermosillo, con plantillas para armar de famosos, figuras con sus caras y libros para colorear de pareja.</p>
 <div class="bazar">
 <figure class="vid rv"><video src="img/bazar.mp4" poster="img/bazar-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video del puesto de Coloreándonos Mx en el bazar de la Explanada de Matemáticas de la UNISON"></video><figcaption>¡en el bazar! 🎈</figcaption></figure>
-<div class="bazar-fotos">
+<div class="bazar-fotos carr" data-carr="bazar-fotos">
 <figure class="rv"><img decoding="async" src="img/bazar-puesto.webp" alt="Puesto de Coloreándonos Mx en el bazar, con globos rosas, mesa dorada, plantillas para armar y cuadros de antes y después" loading="lazy"><figcaption>nuestro puesto</figcaption></figure>
 <figure class="rv"><img decoding="async" src="img/bazar-convertimos.webp" alt="Cuadros en el puesto: convertimos tu foto en un dibujo para colorear, con figuras de papel armadas enfrente" loading="lazy"><figcaption>de tu foto a dibujo</figcaption></figure>
 <div class="bazar-txt rv"><b>Plantillas de famosos para armar</b><p>Llevamos plantillas de figuras de papel de tus artistas favoritos, listas para recortar y armar ahí mismo.</p><p>¿Quieres saber dónde estaremos? Síguenos en <a href="https://www.instagram.com/coloreandonosmx/" target="_blank" rel="noopener">@coloreandonosmx</a>.</p></div>
@@ -511,6 +543,35 @@ document.querySelectorAll('.ad-box').forEach(box => {
 if ('IntersectionObserver' in window) document.querySelectorAll('.hero,.cinta').forEach(el => new IntersectionObserver(es => es.forEach(e => el.classList.toggle('off', !e.isIntersecting))).observe(el));
 document.querySelectorAll('.vid video').forEach(v => { if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
   else if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v); });
+
+/* carruseles con puntitos */
+document.querySelectorAll('.carr').forEach(c => {
+  const items = [...c.children]; if (items.length < 2) return;
+  const dots = document.createElement('div'); dots.className = 'dots';
+  const hint = document.createElement('span'); hint.className = 'desliza'; hint.textContent = 'desliza para ver más →';
+  items.forEach((it, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ver ' + (i + 1) + ' de ' + items.length);
+    b.addEventListener('click', () => c.scrollTo({ left: it.offsetLeft - parseFloat(getComputedStyle(c).paddingLeft), behavior: 'smooth' })); dots.appendChild(b); });
+  c.after(dots); dots.after(hint);
+  let raf = 0; const upd = () => { raf = 0; const pl = parseFloat(getComputedStyle(c).paddingLeft) || 0; let k = 0, best = 1e9;
+    items.forEach((it, i) => { const d = Math.abs(it.offsetLeft - pl - c.scrollLeft); if (d < best) { best = d; k = i; } });
+    [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === k ? 'true' : 'false'));
+    if (c.scrollLeft > 20) hint.style.visibility = 'hidden'; };
+  c.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+});
+/* antes y despues: pestañas en celular */
+{ const ads = document.querySelector('.ads'), figs = [...ads.querySelectorAll('.ad')];
+  const tabs = document.createElement('div'); tabs.className = 'ad-tabs'; tabs.setAttribute('role', 'tablist');
+  const names = ['Pareja', 'Gatito', 'Perrito'];
+  const sel = k => { figs.forEach((f, i) => f.classList.toggle('on', i === k)); [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', i === k ? 'true' : 'false')); };
+  figs.forEach((f, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = names[i] || ('Foto ' + (i + 1)); b.addEventListener('click', () => sel(i)); tabs.appendChild(b); });
+  ads.before(tabs); sel(0); }
+/* menu de secciones: marca dónde vas */
+{ const nav = document.querySelector('.secnav');
+  if (nav && 'IntersectionObserver' in window) { const links = [...nav.querySelectorAll('a')];
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+      links.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.setAttribute('aria-current', on ? 'true' : 'false');
+        if (on && getComputedStyle(nav).display !== 'none') nav.scrollTo({ left: a.offsetLeft - 18, behavior: 'smooth' }); }); }), { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io2.observe(t); }); } }
 }
 </script>
 </body>
